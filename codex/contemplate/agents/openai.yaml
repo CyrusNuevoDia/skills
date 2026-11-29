@@ -1,0 +1,5 @@
+interface:
+  display_name: "Contemplate"
+  short_description: "Respond after a contemplative pause"
+policy:
+  allow_implicit_invocation: false

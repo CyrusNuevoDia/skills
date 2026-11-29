@@ -140,6 +140,18 @@
       "modifications": "Agent-specific invocation and context-management instructions."
     },
     {
+      "name": "contemplate",
+      "source": "codex/contemplate",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "files": {
+        "SKILL.md": "ad5c40978deeab904c830b0a3e07a270227c193e6e1c78b402451ff381294a96",
+        "agents/openai.yaml": "63a25c7732ef44ac12c38acf49b23f47caa27d8f82b6762cd6191b46fec96305"
+      }
+    },
+    {
       "name": "copywriting",
       "source": "codex/copywriting",
       "agents": [
