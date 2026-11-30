@@ -556,17 +556,6 @@
       "modifications": "Installed description and human-versus-agent writing boundaries retained."
     },
     {
-      "name": "web-access",
-      "source": "codex/web-access",
-      "agents": [
-        "codex",
-        "claude-code"
-      ],
-      "files": {
-        "SKILL.md": "00557d7521f24da365e22196dde965ab6ad0714750f3e5f898da4db9e5731cd3"
-      }
-    },
-    {
       "name": "writing-great-skills",
       "source": "codex/writing-great-skills",
       "agents": [
