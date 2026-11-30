@@ -15,7 +15,7 @@ A personal skill lives in three places, and this skill keeps them in step:
 
 Pick a short kebab-case name and check it's free: `~/.agents/skills/<name>`, `~/.claude/skills/<name>` and the repo's `catalog.json` and `upstream.json` should not already have it (if they do, you're updating that skill, so edit it in place).
 
-Write `~/.agents/skills/<name>/SKILL.md` with YAML frontmatter holding a `name` that matches the folder and a `description`. The description is what decides when the skill fires, so say what it does and then list the phrases a user would actually type ("Use when the user says..."). Keep it under 1024 characters and free of `<` and `>`, which claude.ai rejects. If the user gave you the skill's text, keep their words as the heart of the body and add only what a model needs to carry it out. For deeper guidance on writing a good skill, load the `writing-great-skills` skill.
+Write `~/.agents/skills/<name>/SKILL.md` with YAML frontmatter holding a `name` that matches the folder and a `description`. The description is what decides when the skill fires, so say what it does and then list the phrases a user would actually type ("Use when the user says..."). Keep it under 1024 characters and free of `<` and `>`, which claude.ai rejects. If the user gave you the skill's text, keep their words as the heart of the body and add only what a model needs to carry it out. For deeper guidance on writing a good skill, read [references/writing.md](references/writing.md) in this skill.
 
 Supporting files (scripts, references) go inside the same folder. Never put credentials, private project details, or absolute paths like `/Users/...` in it, because the repo is public.
 

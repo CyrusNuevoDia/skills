@@ -170,7 +170,9 @@
         "claude-code"
       ],
       "files": {
-        "SKILL.md": "6ee96bfdb54c7a10bf44a32ded63daa6deb5a2016ddf2ace2e2599f8c4d7aca4",
+        "SKILL.md": "06188286e7c887909dc9f49f1f501f7d369ed286f5058e81210e5cdb1356768b",
+        "references/glossary.md": "1230384f054de47bac1e1443ee3ad4a9af809786780296e88bc58299e57fb979",
+        "references/writing.md": "e8bd331fa7545077d83b04242d8fcdc2374586c0705d21d8f49f9f2d141355d6",
         "scripts/publish.mjs": "84887bc3e44ed8dba9ada855c4029274001ee9830055837fba5e65003c3dd04e"
       }
     },
@@ -305,17 +307,6 @@
       }
     },
     {
-      "name": "lead-signals",
-      "source": "codex/lead-signals",
-      "agents": [
-        "codex",
-        "claude-code"
-      ],
-      "files": {
-        "SKILL.md": "346751bbd77c06607d4acd606979f6d22b94a04eb1e806f5df170d3cb2592a14"
-      }
-    },
-    {
       "name": "make",
       "source": "claude/make",
       "agents": [
@@ -405,17 +396,6 @@
       "files": {
         "SKILL.md": "5d5be34be083ec61df0d7672c0289476054195967af79ca22a570e6c9405a29e",
         "scripts/check-file-size.mjs": "6e1fc8bc8b814f7c390275e04b148a9f12887f81bd7067f649049834e99e5cbc"
-      }
-    },
-    {
-      "name": "recruit",
-      "source": "codex/recruit",
-      "agents": [
-        "codex",
-        "claude-code"
-      ],
-      "files": {
-        "SKILL.md": "d8429c08b49c8500a18e40cbc85070500a36bd1e459699c1dda195a24e9bb840"
       }
     },
     {
@@ -554,18 +534,6 @@
       "license": "MIT",
       "upstreamRef": "1e0080ccae211ab7677c1873b90bf0ce6fadc216",
       "modifications": "Installed description and human-versus-agent writing boundaries retained."
-    },
-    {
-      "name": "writing-great-skills",
-      "source": "codex/writing-great-skills",
-      "agents": [
-        "codex",
-        "claude-code"
-      ],
-      "files": {
-        "GLOSSARY.md": "df0d042f2b69b8a952bd4b0e6904e2eb316f0203c1a5f09169da7f75a5575a61",
-        "SKILL.md": "7c6ba7ec25bb2c0e173c52cdc2da878aef0b083ec19a9c1799934e480c8833cc"
-      }
     },
     {
       "name": "you-should-know",

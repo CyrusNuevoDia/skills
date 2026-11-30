@@ -56,7 +56,7 @@ A plugin installed this way stays on that machine. Cloud sessions, including Cla
 
 The plugin in `plugins/cy` and `.claude-plugin/marketplace.json` are generated from the catalog: don't edit them by hand. After you change a skill or `catalog.json`, run `bun run plugin.mjs` and commit the result. `bun run plugin.mjs --check` fails when the plugin is out of date. The script needs Bun, because it reads frontmatter with `Bun.YAML`.
 
-claude.ai accepts only the frontmatter keys the skills spec allows (`name`, `description`, `license`, `allowed-tools`, `metadata`, `compatibility`), and no `<` or `>` in a description. The plugin's copy of each skill moves any other key into `metadata` as a string. Claude Code doesn't read keys there, so `disable-model-invocation` has no effect in the plugin's copies of `ui-prototype` and `writing-great-skills`.
+claude.ai accepts only the frontmatter keys the skills spec allows (`name`, `description`, `license`, `allowed-tools`, `metadata`, `compatibility`), and no `<` or `>` in a description. The plugin's copy of each skill moves any other key into `metadata` as a string. Claude Code doesn't read keys there, so `disable-model-invocation` has no effect in the plugin's copy of `ui-prototype`.
 
 ## Third-party skills
 
