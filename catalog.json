@@ -1,6 +1,41 @@
 {
   "skills": [
     {
+      "name": "aeo",
+      "source": "codex/aeo",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "origin": "https://github.com/wespreadjam/openaeo/tree/7a580e6483da95d94522f4256ea52c9a9561b562/skills/openaeo",
+      "upstreamRef": "7a580e6483da95d94522f4256ea52c9a9561b562",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "5c071f712a71fb198e681dccaf2b0cc991932ae6ab863c2f47474b8cc1375cd8",
+        "SKILL.md": "ccc92fe4f54fc73e212348cdba3259cef970841218a2fe0a8babf6de13cfedeb",
+        "references/competitors.md": "512ab0bec423b8bdd897fb5aeee41386ad3379e6f349cc15795d170336cdb3fc",
+        "references/devtools.md": "e214147540a01eea5052b3f5445698c1c780069e3cc8aae276fb8506f5fedfc7",
+        "references/fixes.md": "43a7f60d86861f0545ca106b3391c1479e4a0e92d2836ab95162a987096338f3",
+        "references/jam-data.md": "2dee2b8b93ce3b4974bc9299960cace4159f0bdcec395c74986279a5638231c6",
+        "references/jam.md": "7c35d98fa7e9e6f43bcf51f4c02ea153c6c5685a08ede636cfc39c24b6431631",
+        "references/measure.md": "1417528aba4f7d96f6777dc01642955a0799483c2e282050af395b78bc2f7044",
+        "references/prompts.md": "78842525ad4c33836f66e2a5d9a7175d7a169b514f9ef22c45092ebefed316a6",
+        "references/scoring.md": "9d9942260dce24c8dffba2039b750f27a10a412251b382c81330810886a44442",
+        "references/site-checks.md": "cfbb60e10f3d025a89a724122debb06008d23db0599ba585c66ebc2061658d9a",
+        "scripts/collect_answers.py": "db072773be60882123a80075f50facba4ee8938f23303f3bcc23d83448d71a81",
+        "scripts/jam_handoff.py": "fa727ce2d922fd5d41a57ceb98e182cde2a36a5c6522f9343a30d00f4a961d09",
+        "scripts/score_answers.py": "1cb07795a90ac41b9c9969a0e5c572d054264099f050e25ac44aa1f5588a0aa7",
+        "scripts/site_check.py": "c1e9fb362dcf6ce638fb644bddf09c460ff2caeb325a3914204ed3c4d9ac4506",
+        "scripts/tests/fixture/audit/answers/chatgpt/b01.md": "851d4529ec595b6493d9a3bcac0e1c753188272fd541ce23c207541c81b1b0fa",
+        "scripts/tests/fixture/audit/answers/chatgpt/p01.md": "b34d614596925d3d2f906729c0f3a183ab9c706d3d5e94c1dce03d948c5af4a2",
+        "scripts/tests/fixture/audit/answers/chatgpt/p02.md": "2c39c0dbef740c9fe3c75e95c6656f42c62ab1ff122419e7a14c0ceec297e5c4",
+        "scripts/tests/fixture/audit/brand.json": "150dfb33d9f32ca471b10fe90d22f0bd72ed8617b0decbd1ad47695e1d0fe894",
+        "scripts/tests/fixture/audit/prompts.md": "97020ba70a2ca8536b92e4fbdbf0e5186c42e20525d1183ba3e94d0faae69be5",
+        "scripts/tests/fixture/site/pricing/index.html": "4863e6b683a5e70ff25f00342942a3938d59ad4ffc4695a238a781653690ea1b",
+        "scripts/tests/test_scripts.py": "361ea9a315f2197f7dcc95d76ef5c8fe623ca44a3666c9a4a509d7d7cec0af12"
+      }
+    },
+    {
       "name": "be-ambitious",
       "source": "codex/be-ambitious",
       "agents": [

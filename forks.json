@@ -1,0 +1,13 @@
+{
+  "skills": [
+    {
+      "name": "aeo",
+      "source": "wespreadjam/openaeo/skills/openaeo#7a580e6483da95d94522f4256ea52c9a9561b562",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "license": "MIT"
+    }
+  ]
+}

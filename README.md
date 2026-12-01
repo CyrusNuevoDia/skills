@@ -62,6 +62,12 @@ claude.ai accepts only the frontmatter keys the skills spec allows (`name`, `des
 
 [upstream.json](upstream.json) pins each third-party skill to a full Git commit. `upstream/<name>/` holds a copy of the skill at that commit, with the upstream repository's license file when the skill folder has none, and the catalog records its origin, commit and license. To add or update one, change its pin and run `bun run vendor.mjs`, then `bun run plugin.mjs`.
 
+## Forked third-party skills
+
+A fork is a third-party skill you edit as your own. [forks.json](forks.json) pins the upstream commit each fork is based on, and its copy lives in `codex/<name>/` like any custom skill, so you edit it (or its installed copy, then publish it with `create-skill`) freely. To take upstream changes, publish any local edits first, then run `bun run fork.mjs <name>`. It three-way merges everything upstream changed since the pinned commit into `codex/<name>/`, so your edits survive and only lines both sides changed conflict, then moves the pin, updates the catalog and regenerates the plugin. Pass a commit or branch to merge something other than the upstream default branch. If it reports conflicts, resolve the markers it names and run it again with the commit it printed. Copy the result back to your installed copy with `rsync -a --delete codex/<name>/ ~/.agents/skills/<name>/`.
+
+`aeo` is a fork of [wespreadjam/openaeo](https://github.com/wespreadjam/openaeo) (MIT), changed to collect answers through the `gemini-cli`, `gpt-cli` and `claude-cli` skills.
+
 ## Attribution and licenses
 
 The `wat` and `coderlm` packages retain their MIT license files and originate in [agent-wat](https://github.com/CyrusNuevoDia/agent-wat) and [coderlm](https://github.com/CyrusNuevoDia/coderlm). The installed agent-specific customizations are preserved here.
