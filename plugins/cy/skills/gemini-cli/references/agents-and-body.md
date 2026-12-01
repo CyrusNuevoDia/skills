@@ -82,8 +82,10 @@ The model text comes back as a JSON string; pipe it through `jq` again to use it
 ### Built-in tools
 
 `tools` is an array of `{"type": …}` objects: `google_search`, `url_context`, `code_execution`, `file_search`,
-`google_maps`, `mcp_server`, `function`, `computer_use`, `retrieval`, `tool_search`. Grounded search may need a
-paid tier; a 429 `rate_limit_error` on a tool call usually means quota, not a malformed request. Check
+`google_maps`, `mcp_server`, `function`, `computer_use`, `retrieval`, `tool_search`. On the free tier,
+`google_search` has a quota of 0 for Gemini 3 and newer (AI Studio's Rate Limit page lists it under "Search
+grounding"), so every such call fails with 429 `rate_limit_error` while plain calls work: the fix is billing on
+the key's project, not a retry. Check
 `--schema` for each tool's extra properties before using it.
 
 ### Media via body
