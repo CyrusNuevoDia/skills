@@ -125,6 +125,21 @@
       }
     },
     {
+      "name": "claude-cli",
+      "source": "codex/claude-cli",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "files": {
+        "SKILL.md": "4ca8c8dcb0e733fe0a6b332866bf7cfdec5cddc8253f598ed4ae4d3e7aca3b3e",
+        "agents/openai.yaml": "df821afb95503f1d49752607876e7a23df04b741dea8b0437b9ea2d9d52689cd",
+        "references/commands.md": "672eec70903bf8c5e2d1dc4aea0c1a11128b8a276abfd3cc11578a65bb48458a",
+        "references/models.md": "afddccb2f333de5f84898409fa60a07de16e31559c3e8341ec861f54bc3143eb",
+        "references/output.md": "06fc720ecc16c343ab37cc6fc141cac71fdb5699da9b26936b7ad4dcdc55acb4"
+      }
+    },
+    {
       "name": "cli",
       "source": "codex/cli",
       "agents": [
@@ -289,6 +304,20 @@
       ],
       "files": {
         "SKILL.md": "e56da5806b8b60368b2bacb137a6b1a61e1a539b9bf6a75fefe7a5d5c1c3dcd3"
+      }
+    },
+    {
+      "name": "gpt-cli",
+      "source": "codex/gpt-cli",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "files": {
+        "SKILL.md": "8b6035ac7f367c11604ad038a513c23d1af98a87b68d3b143f5eec2444810c0f",
+        "agents/openai.yaml": "2c6c2f55fd99b0b4e1c958865130609e431133b85217600c2f92e60b365b66cc",
+        "references/commands.md": "3e107dbdd5b4893464bd8cfe569a73f4825244f398fd3921b90a3368b6f80f7c",
+        "references/requests.md": "1c3a50011a11ab9a5866d85481d2b7ca26328150e11557fb96130a7025b66f8d"
       }
     },
     {

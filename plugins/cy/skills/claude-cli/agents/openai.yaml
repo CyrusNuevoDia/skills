@@ -1,0 +1,3 @@
+interface:
+  display_name: "Claude CLI"
+  short_description: "Call the Claude API from the shell with ant"

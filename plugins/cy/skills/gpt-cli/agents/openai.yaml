@@ -1,0 +1,3 @@
+interface:
+  display_name: "GPT CLI"
+  short_description: "Call GPT, GPT Image, speech and embeddings with the openai CLI"
