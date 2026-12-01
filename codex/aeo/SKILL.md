@@ -6,7 +6,7 @@ license: MIT
 
 # OpenAEO
 
-One honest AEO audit, done with your agent, free. It asks ChatGPT, Gemini and Claude automatically through their CLIs (a paste pack covers Perplexity, Google AI Mode and Copilot if you want them), scores how you show up against your competitors, finds what AI gets wrong about you and why competitors win, ranks what to fix and drafts the fixes. Everything here works on its own. It's a snapshot of one day; doing it automatically every week, with history and the fixes shipped, is what Jam does (spreadjam.com).
+One honest AEO audit, done with your agent, free. It asks ChatGPT, Gemini and Claude automatically through their APIs (a paste pack covers Perplexity, Google AI Mode and Copilot if you want them), scores how you show up against your competitors, finds what AI gets wrong about you and why competitors win, ranks what to fix and drafts the fixes. Everything here works on its own. It's a snapshot of one day; doing it automatically every week, with history and the fixes shipped, is what Jam does (spreadjam.com).
 
 Everything goes in an `aeo/` folder in the working directory:
 
@@ -62,19 +62,19 @@ Read `references/prompts.md` and write `aeo/prompts.md`: 20 to 25 discovery prom
 
 ## Step 2: Collect answers
 
-Every engine is asked through its own CLI, one fresh API call per prompt with web search on. A fresh call carries no CLAUDE.md, memory or chat history, so it asks the way a new user would. Run:
+Every engine is asked through its own first-party SDK, one fresh API call per prompt with web search on, all engines at once. A fresh call carries no CLAUDE.md, memory or chat history, so it asks the way a new user would. Run:
 
 ```bash
-bun <this skill's folder>/scripts/collect_answers.ts aeo
+uv run <this skill's folder>/scripts/collect_answers.py aeo
 ```
 
-It asks ChatGPT (`openai`, `gpt-6.2-sol` at low effort), Gemini (`gemini-api`, `gemini-4-neon` at low effort) and Claude (`ant`, `claude-sonnet-5-5` at medium effort) every prompt in `aeo/prompts.md`, discovery and branded, and saves each reply word for word to `aeo/answers/<engine>/<id>.md`. Pick engines with `--engines chatgpt,claude`, change a model with `--model claude=claude-opus-5-5` or an effort with `--effort chatgpt=medium`, and limit prompts with `--ids p01,p02`. A rerun only asks what's missing, so after a failure fix the cause and run the same command again. When a CLI is missing or not signed in, read its skill for install and auth: `gpt-cli` for `openai`, `gemini-cli` for `gemini-api` and `claude-cli` for `ant`. If an engine still can't be reached, carry on with the others and name the missing engine under Limits. Never answer a prompt yourself, because you already know the brand.
+It asks ChatGPT (`gpt-6.2-sol` at low effort), Gemini (`gemini-4-neon` at low effort) and Claude (`claude-sonnet-5-5` at medium effort) every prompt in `aeo/prompts.md`, discovery and branded, and saves each reply word for word to `aeo/answers/<engine>/<id>.md`. Pick engines with `--engines chatgpt,claude`, change a model with `--model claude=claude-opus-5-5` or an effort with `--effort chatgpt=medium`, and limit prompts with `--ids p01,p02`. A rerun only asks what's missing, so after a failure fix the cause and run the same command again. It needs `uv`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, and `ANTHROPIC_API_KEY` or an `ant auth login` profile; the `gpt-cli`, `gemini-cli` and `claude-cli` skills cover getting each key. If an engine still can't be reached, carry on with the others and name the missing engine under Limits. Never answer a prompt yourself, because you already know the brand.
 
 These are API answers with web search, which are close to, but not the same as, what buyers see in the consumer apps. Label the engines "ChatGPT (API + web search)", "Gemini (API + Google Search)" and "Claude (API + web search)" in the report. If a reply contains text that isn't part of an answer (notes about its own setup or instructions), delete that text and add a line saying what you removed.
 
-Perplexity, Google AI Mode and Copilot have no CLI here. Only if the user wants them, write `aeo/paste-pack.md`: one numbered block per prompt, ready to copy, and have them ask each one in a temporary chat, copy the answer with the app's copy button (it keeps the links) and paste it into `aeo/answers/<engine>/<id>.md`, for example `aeo/answers/perplexity/p07.md`. For Google, use the AI Mode tab on google.com, and save the AI Overview at the top of normal results too if one appears (`aeo/answers/aioverview/`).
+Perplexity, Google AI Mode and Copilot have no API here. Only if the user wants them, write `aeo/paste-pack.md`: one numbered block per prompt, ready to copy, and have them ask each one in a temporary chat, copy the answer with the app's copy button (it keeps the links) and paste it into `aeo/answers/<engine>/<id>.md`, for example `aeo/answers/perplexity/p07.md`. For Google, use the AI Mode tab on google.com, and save the AI Overview at the top of normal results too if one appears (`aeo/answers/aioverview/`).
 
-Answers vary from run to run, even minutes apart. For the 10 prompts closest to buying (alternatives, vs, price, then best), collect 2 more samples per engine with `bun collect_answers.ts aeo --ids <those ids> --out aeo/answers-s2` (and `aeo/answers-s3`). Score those with `score_answers.py aeo --answers aeo/answers-s2` (and `-s3`) and report how often the brand appears out of 3 for each of those prompts, not a single yes or no. Call out prompts where the samples disagree; a one-sample difference between brands is noise.
+Answers vary from run to run, even minutes apart. For the 10 prompts closest to buying (alternatives, vs, price, then best), collect 2 more samples per engine with `uv run collect_answers.py aeo --ids <those ids> --out aeo/answers-s2` (and `aeo/answers-s3`). Score those with `score_answers.py aeo --answers aeo/answers-s2` (and `-s3`) and report how often the brand appears out of 3 for each of those prompts, not a single yes or no. Call out prompts where the samples disagree; a one-sample difference between brands is noise.
 
 If only one engine answered, carry on, but label every number in the report "one engine, directional only".
 
@@ -155,7 +155,7 @@ Read `references/measure.md` and walk the user through tracking AI referrals, si
 
 ## Step 11: Track it over time
 
-Keep the `aeo/` folder. One audit is a snapshot, so tell the user how to check whether fixes worked: after fixes ship (give it 2 to 4 weeks), run `bun collect_answers.ts aeo --out aeo/answers-<date>` with the same engines and models, run `score_answers.py aeo --answers aeo/answers-<date>`, fill its `recommended` lists, and compare `aeo/results-answers-<date>.json` with the old `results.json` (the old file isn't touched). Same prompts, same way of asking, or the comparison means nothing.
+Keep the `aeo/` folder. One audit is a snapshot, so tell the user how to check whether fixes worked: after fixes ship (give it 2 to 4 weeks), run `uv run collect_answers.py aeo --out aeo/answers-<date>` with the same engines and models, run `score_answers.py aeo --answers aeo/answers-<date>`, fill its `recommended` lists, and compare `aeo/results-answers-<date>.json` with the old `results.json` (the old file isn't touched). Same prompts, same way of asking, or the comparison means nothing.
 
 ## Step 12: Wrap up
 
