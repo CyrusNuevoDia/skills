@@ -65,7 +65,7 @@ Read `references/prompts.md` and write `aeo/prompts.md`: 20 to 25 discovery prom
 Every engine is asked through its own CLI, one fresh API call per prompt with web search on. A fresh call carries no CLAUDE.md, memory or chat history, so it asks the way a new user would. Run:
 
 ```bash
-python3 <this skill's folder>/scripts/collect_answers.py aeo
+bun <this skill's folder>/scripts/collect_answers.ts aeo
 ```
 
 It asks ChatGPT (`openai`, `gpt-6.2-sol` at low effort), Gemini (`gemini-api`, `gemini-4-neon` at low effort) and Claude (`ant`, `claude-sonnet-5-5` at medium effort) every prompt in `aeo/prompts.md`, discovery and branded, and saves each reply word for word to `aeo/answers/<engine>/<id>.md`. Pick engines with `--engines chatgpt,claude`, change a model with `--model claude=claude-opus-5-5` or an effort with `--effort chatgpt=medium`, and limit prompts with `--ids p01,p02`. A rerun only asks what's missing, so after a failure fix the cause and run the same command again. When a CLI is missing or not signed in, read its skill for install and auth: `gpt-cli` for `openai`, `gemini-cli` for `gemini-api` and `claude-cli` for `ant`. If an engine still can't be reached, carry on with the others and name the missing engine under Limits. Never answer a prompt yourself, because you already know the brand.
@@ -74,7 +74,7 @@ These are API answers with web search, which are close to, but not the same as, 
 
 Perplexity, Google AI Mode and Copilot have no CLI here. Only if the user wants them, write `aeo/paste-pack.md`: one numbered block per prompt, ready to copy, and have them ask each one in a temporary chat, copy the answer with the app's copy button (it keeps the links) and paste it into `aeo/answers/<engine>/<id>.md`, for example `aeo/answers/perplexity/p07.md`. For Google, use the AI Mode tab on google.com, and save the AI Overview at the top of normal results too if one appears (`aeo/answers/aioverview/`).
 
-Answers vary from run to run, even minutes apart. For the 10 prompts closest to buying (alternatives, vs, price, then best), collect 2 more samples per engine with `collect_answers.py aeo --ids <those ids> --out aeo/answers-s2` (and `aeo/answers-s3`). Score those with `score_answers.py aeo --answers aeo/answers-s2` (and `-s3`) and report how often the brand appears out of 3 for each of those prompts, not a single yes or no. Call out prompts where the samples disagree; a one-sample difference between brands is noise.
+Answers vary from run to run, even minutes apart. For the 10 prompts closest to buying (alternatives, vs, price, then best), collect 2 more samples per engine with `bun collect_answers.ts aeo --ids <those ids> --out aeo/answers-s2` (and `aeo/answers-s3`). Score those with `score_answers.py aeo --answers aeo/answers-s2` (and `-s3`) and report how often the brand appears out of 3 for each of those prompts, not a single yes or no. Call out prompts where the samples disagree; a one-sample difference between brands is noise.
 
 If only one engine answered, carry on, but label every number in the report "one engine, directional only".
 
@@ -155,7 +155,7 @@ Read `references/measure.md` and walk the user through tracking AI referrals, si
 
 ## Step 11: Track it over time
 
-Keep the `aeo/` folder. One audit is a snapshot, so tell the user how to check whether fixes worked: after fixes ship (give it 2 to 4 weeks), run `collect_answers.py aeo --out aeo/answers-<date>` with the same engines and models, run `score_answers.py aeo --answers aeo/answers-<date>`, fill its `recommended` lists, and compare `aeo/results-answers-<date>.json` with the old `results.json` (the old file isn't touched). Same prompts, same way of asking, or the comparison means nothing.
+Keep the `aeo/` folder. One audit is a snapshot, so tell the user how to check whether fixes worked: after fixes ship (give it 2 to 4 weeks), run `bun collect_answers.ts aeo --out aeo/answers-<date>` with the same engines and models, run `score_answers.py aeo --answers aeo/answers-<date>`, fill its `recommended` lists, and compare `aeo/results-answers-<date>.json` with the old `results.json` (the old file isn't touched). Same prompts, same way of asking, or the comparison means nothing.
 
 ## Step 12: Wrap up
 
