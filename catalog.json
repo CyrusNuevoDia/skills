@@ -12,7 +12,7 @@
       "license": "MIT",
       "files": {
         "LICENSE": "5c071f712a71fb198e681dccaf2b0cc991932ae6ab863c2f47474b8cc1375cd8",
-        "SKILL.md": "ccc92fe4f54fc73e212348cdba3259cef970841218a2fe0a8babf6de13cfedeb",
+        "SKILL.md": "456f7fd2a797e7d791773b6b27bf6c0de14473bd33eeae1b07dc49c652f708c0",
         "references/competitors.md": "512ab0bec423b8bdd897fb5aeee41386ad3379e6f349cc15795d170336cdb3fc",
         "references/devtools.md": "e214147540a01eea5052b3f5445698c1c780069e3cc8aae276fb8506f5fedfc7",
         "references/fixes.md": "43a7f60d86861f0545ca106b3391c1479e4a0e92d2836ab95162a987096338f3",
@@ -22,7 +22,7 @@
         "references/prompts.md": "78842525ad4c33836f66e2a5d9a7175d7a169b514f9ef22c45092ebefed316a6",
         "references/scoring.md": "9d9942260dce24c8dffba2039b750f27a10a412251b382c81330810886a44442",
         "references/site-checks.md": "cfbb60e10f3d025a89a724122debb06008d23db0599ba585c66ebc2061658d9a",
-        "scripts/collect_answers.py": "6fae0391455c1e62f7da7fd6114ac17bb4f829b0585900de471e6d979df10b22",
+        "scripts/collect_answers.py": "f06280d4eaeda02a73e7bb25e35ac60ff2bee163ce18366761f7a9bed1ae0131",
         "scripts/jam_handoff.py": "fa727ce2d922fd5d41a57ceb98e182cde2a36a5c6522f9343a30d00f4a961d09",
         "scripts/score_answers.py": "1cb07795a90ac41b9c9969a0e5c572d054264099f050e25ac44aa1f5588a0aa7",
         "scripts/site_check.py": "c1e9fb362dcf6ce638fb644bddf09c460ff2caeb325a3914204ed3c4d9ac4506",

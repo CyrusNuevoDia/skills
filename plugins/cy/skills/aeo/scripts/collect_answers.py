@@ -2,7 +2,8 @@
 """Ask each AI engine every prompt through its CLI and save the answers, so nobody pastes anything.
 
 Usage: python3 collect_answers.py aeo [--engines chatgpt,gemini,claude] [--ids p01,p02]
-                                      [--out aeo/answers] [--model claude=claude-opus-5-5] [--jobs 4] [--force]
+                                      [--out aeo/answers] [--model claude=claude-opus-5-5]
+                                      [--effort chatgpt=medium] [--jobs 4] [--force]
 Reads aeo/prompts.md and writes aeo/answers/<engine>/<id>.md, one fresh API call with web search per answer.
 Existing answers are kept unless --force, so a rerun only fills the gaps. Failures are listed at the end and
 make the script exit 1.
@@ -27,19 +28,21 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from score_answers import load_prompts  # noqa: E402
 
 SUFFIX = "\n\nAnswer as you would for a user asking this. Search the web if you would normally. End with the URLs you used."
-MODELS = {"chatgpt": "gpt-6.2-sol", "gemini": "gemini-4-hydrogen", "claude": "claude-sonnet-5-5"}
+MODELS = {"chatgpt": "gpt-6.2-sol", "gemini": "gemini-4-neon", "claude": "claude-sonnet-5-5"}
+EFFORTS = {"chatgpt": "low", "gemini": "low", "claude": "medium"}
 GEMINI_REDIRECT = re.compile(r"https://vertexaisearch\.cloud\.google\.com/grounding-api-redirect/[\w=-]+")
 
 
-def command(engine, model, prompt_file):
+def command(engine, model, effort, prompt_file):
     if engine == "chatgpt":
-        return ["openai", "responses", "create", "--model", model, "--tool", "{type: web_search}",
-                "--input", "@-", "--answer-only"], True
+        return ["openai", "responses", "create", "--model", model, "--reasoning.effort", effort,
+                "--tool", "{type: web_search}", "--input", "@-", "--answer-only"], True
     if engine == "gemini":
         return ["gemini-api", "generate", "--stdin", "-m", model,
-                "--body", json.dumps({"tools": [{"type": "google_search"}]})], True
+                "--body", json.dumps({"tools": [{"type": "google_search"}], "generation_config": {"thinking_level": effort}})], True
     # ant reads stdin as the request body, not the prompt, so the prompt goes in through an @file reference.
     return ["ant", "messages", "create", "--model", model, "--max-tokens", "8000",
+            "--thinking", "{type: adaptive}", "--output-config", json.dumps({"effort": effort}),
             "--tool", "{type: web_search_20250305, name: web_search, max_uses: 5}",
             "--message", json.dumps({"role": "user", "content": f"@{prompt_file}"}), "--format", "json"], False
 
@@ -77,12 +80,12 @@ def resolve_gemini_links(text):
     return text
 
 
-def ask(engine, model, prompt, path):
+def ask(engine, model, effort, prompt, path):
     with tempfile.TemporaryDirectory() as clean:
         prompt_file = os.path.join(clean, "prompt.txt")
         with open(prompt_file, "w", encoding="utf-8") as f:
             f.write(prompt + SUFFIX)
-        argv, prompt_on_stdin = command(engine, model, prompt_file)
+        argv, prompt_on_stdin = command(engine, model, effort, prompt_file)
         result = subprocess.run(argv, cwd=clean, input=prompt + SUFFIX if prompt_on_stdin else None,
                                 capture_output=True, text=True, timeout=600)
     if result.returncode != 0 or not result.stdout.strip():
@@ -102,6 +105,7 @@ def main():
     parser.add_argument("--ids", help="comma-separated prompt ids (default: every prompt)")
     parser.add_argument("--out", help="answers folder (default: <folder>/answers)")
     parser.add_argument("--model", action="append", default=[], help="engine=model, repeatable")
+    parser.add_argument("--effort", action="append", default=[], help="engine=level, repeatable")
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--force", action="store_true", help="re-ask prompts that already have an answer")
     args = parser.parse_args()
@@ -117,14 +121,15 @@ def main():
     if set(engines) - set(MODELS):
         sys.exit(f"Engines must be among {', '.join(MODELS)}")
     models = dict(MODELS, **dict(pair.split("=", 1) for pair in args.model))
+    efforts = dict(EFFORTS, **dict(pair.split("=", 1) for pair in args.effort))
     out = args.out or os.path.join(args.folder, "answers")
 
     jobs = [(e, i, os.path.join(out, e, f"{i}.md")) for e in engines for i in ids]
     jobs = [job for job in jobs if args.force or not os.path.exists(job[2])]
-    print(f"Asking {len(jobs)} questions ({', '.join(f'{e}: {models[e]}' for e in engines)})", file=sys.stderr)
+    print(f"Asking {len(jobs)} questions ({', '.join(f'{e}: {models[e]} {efforts[e]}' for e in engines)})", file=sys.stderr)
     failures = []
     with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
-        futures = {pool.submit(ask, e, models[e], prompts[i]["prompt"], path): (e, i) for e, i, path in jobs}
+        futures = {pool.submit(ask, e, models[e], efforts[e], prompts[i]["prompt"], path): (e, i) for e, i, path in jobs}
         for future in concurrent.futures.as_completed(futures):
             engine, pid = futures[future]
             try:
