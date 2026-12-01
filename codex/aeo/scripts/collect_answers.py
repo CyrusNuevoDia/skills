@@ -28,7 +28,7 @@ from score_answers import load_prompts  # noqa: E402
 
 SUFFIX = "\n\nAnswer as you would for a user asking this. Search the web if you would normally. End with the URLs you used."
 MODELS = {"chatgpt": "gpt-6.2-sol", "gemini": "gemini-4-hydrogen", "claude": "claude-sonnet-5-5"}
-GEMINI_REDIRECT = re.compile(r"https://vertexaisearch\.cloud\.google\.com/grounding-api-redirect/[\w-]+")
+GEMINI_REDIRECT = re.compile(r"https://vertexaisearch\.cloud\.google\.com/grounding-api-redirect/[\w=-]+")
 
 
 def command(engine, model, prompt_file):

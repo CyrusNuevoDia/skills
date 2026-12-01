@@ -22,7 +22,7 @@
         "references/prompts.md": "78842525ad4c33836f66e2a5d9a7175d7a169b514f9ef22c45092ebefed316a6",
         "references/scoring.md": "9d9942260dce24c8dffba2039b750f27a10a412251b382c81330810886a44442",
         "references/site-checks.md": "cfbb60e10f3d025a89a724122debb06008d23db0599ba585c66ebc2061658d9a",
-        "scripts/collect_answers.py": "db072773be60882123a80075f50facba4ee8938f23303f3bcc23d83448d71a81",
+        "scripts/collect_answers.py": "6fae0391455c1e62f7da7fd6114ac17bb4f829b0585900de471e6d979df10b22",
         "scripts/jam_handoff.py": "fa727ce2d922fd5d41a57ceb98e182cde2a36a5c6522f9343a30d00f4a961d09",
         "scripts/score_answers.py": "1cb07795a90ac41b9c9969a0e5c572d054264099f050e25ac44aa1f5588a0aa7",
         "scripts/site_check.py": "c1e9fb362dcf6ce638fb644bddf09c460ff2caeb325a3914204ed3c4d9ac4506",
