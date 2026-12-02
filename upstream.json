@@ -105,7 +105,7 @@
     },
     {
       "name": "move-37",
-      "source": "DannyMac180/skills/move-37#6e6ffc686d7e9d5a181fba61ef7c13af294627ca",
+      "source": "DannyMac180/skills/move-37#8663f84bbd616abe2d39ca65bd70954d4cc3c1ee",
       "agents": [
         "codex",
         "claude-code"
