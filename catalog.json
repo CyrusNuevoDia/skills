@@ -190,6 +190,17 @@
       "modifications": "Agent-specific invocation and context-management instructions."
     },
     {
+      "name": "cofounder",
+      "source": "codex/cofounder",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "files": {
+        "SKILL.md": "48523d2f97814a13f231b9b0e899cc1dc7d5a35b30312ab893fb45ecc70cdaea"
+      }
+    },
+    {
       "name": "contemplate",
       "source": "codex/contemplate",
       "agents": [
