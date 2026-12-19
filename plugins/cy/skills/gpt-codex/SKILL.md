@@ -19,7 +19,7 @@ The three models map to the Claude tiers, so pick the way you'd pick between Fab
 | `gpt-6.2-sol`   | Opus   | Most builders on a clear spec, research that needs judgment, anything user-facing that needs taste |
 | `gpt-6.1-terra` | Sonnet | Bulk mechanical work on a decision-complete spec: migrations, wide edits, read-only surveys |
 
-Set effort with `-c model_reasoning_effort=<level>`. Levels run `low`, `medium`, `high`, `xhigh`, `max`, and an invalid level fails the run with the list of valid ones. Use `high` by default, `medium` for simple IO-heavy runs, and `xhigh` or `max` for hard work before you move up a model. Escalate when the output misses the bar rather than defending a cheaper choice. Don't send runs to older GPT models (5.x, `gpt-6-luna`, `gpt-6-sol`, `gpt-6.1-sol`).
+Set effort with `-c model_reasoning_effort=<level>`. Levels run `low`, `medium`, `high`, `xhigh`, `max`, and an invalid level fails the run with the list of valid ones. Use `high` by default, `medium` for simple IO-heavy runs, and `xhigh` or `max` for hard work before you move up a model. Always pass `-c service_tier=default` (not fast mode) unless the user explicitly asks for fast mode. Escalate when the output misses the bar rather than defending a cheaper choice. Don't send runs to older GPT models (5.x, `gpt-6-luna`, `gpt-6-sol`, `gpt-6.1-sol`).
 
 If a model isn't available (the run fails with `model_not_found` or `model_not_in_accessible_catalog`, or warns that model metadata wasn't found), the installed CLI is too old for it. Update Codex with `bun add -g @openai/codex@latest`, check `codex --version`, and retry. Don't fall back to an older model.
 
@@ -27,7 +27,7 @@ If a model isn't available (the run fails with `model_not_found` or `model_not_i
 
 ```bash
 mkdir -p <scratch>
-codex exec -C <repo> -m gpt-6.2-sol -c model_reasoning_effort=high \
+codex exec -C <repo> -m gpt-6.2-sol -c model_reasoning_effort=high -c service_tier=default \
   -s workspace-write -o <scratch>/run.last.md \
   "$(cat <scratch>/prompt.md)" < /dev/null > <scratch>/run.log 2>&1
 ```
@@ -69,7 +69,7 @@ Default to "do not commit"; you review and commit. Never put tokens or other sec
 When a follow-up builds on the same context (a run blocked partway, a second step in the same area), resume instead of starting over. Pass every flag again rather than relying on the session to remember it, and put `-C` and `-s` before `resume`, since the `resume` subcommand rejects them. A follow-up may use a different model or effort.
 
 ```bash
-codex exec -C <repo> -s workspace-write -m gpt-6.2-sol -c model_reasoning_effort=high \
+codex exec -C <repo> -s workspace-write -m gpt-6.2-sol -c model_reasoning_effort=high -c service_tier=default \
   -o <scratch>/run2.last.md resume <session-id> "$(cat <scratch>/followup.md)" \
   < /dev/null > <scratch>/run2.log 2>&1
 ```

@@ -339,7 +339,7 @@
         "claude-code"
       ],
       "files": {
-        "SKILL.md": "28e215cd94d4129ec2dbf7f494730ce2c330ecc12dd4ce19024dfd28ea2f7ad4",
+        "SKILL.md": "99ce092401258a5176be4f4b5115f56f9615d381273f6eb355ddb9aee175d5bd",
         "agents/openai.yaml": "f3284693aa61d146628c8465d4e3a9c573decbd5ac675e522b02923a16c22366"
       }
     },
