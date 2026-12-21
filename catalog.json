@@ -445,23 +445,6 @@
       }
     },
     {
-      "name": "posthog",
-      "source": "codex/posthog",
-      "agents": [
-        "codex"
-      ],
-      "origin": "https://posthog.com/",
-      "license": "MIT",
-      "modifications": [
-        "Routes through Executor MCP and uses a workspace-neutral configuration."
-      ],
-      "files": {
-        "LICENSE.txt": "2690c4c87c1ee0753f87ee09a57e333ac66a464c6422fe22add037649ffb860e",
-        "SKILL.md": "8076fcfcfa6d43b07e07da3ac6362d7d1617a60f42d95f2c42a7f4bbd034e1d4",
-        "agents/openai.yaml": "56ccc4527811f48fb186be0bd4ff36f972cc6f4472403d5dc9334dbeaffa03e8"
-      }
-    },
-    {
       "name": "ratchet-files",
       "source": "codex/ratchet-files",
       "agents": [
