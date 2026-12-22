@@ -1,6 +1,6 @@
 ---
 name: be-ambitious
-description: Makes a task or prompt more ambitious using Felix Rieseberg's types of ambition, Altitude (aim at the outcome, the goal beyond the goal), Depth (work like the best expert in the field, from the raw data, checked by an outside judge) and Range (bring in other fields and do what their experts do). Writes the ambitious plan and a rewritten prompt, then does the work when it was handed a task. Use when the user types /be-ambitious, says "be more ambitious", "aim higher", "go deeper on this", "what's the goal beyond the goal", "what would a top expert do here", "raise the bar", or asks to make a prompt more ambitious.
+description: Raise the ambition of a task and do it, or of a prompt and hand it back. Use when the user says "be more ambitious", asks for the goal beyond the goal, says "go deeper on this" or "what would a top expert do here", wants ideas from other fields, or asks to make a prompt more ambitious.
 license: MIT
 metadata:
   author: RoboNuggets
@@ -9,97 +9,112 @@ metadata:
 
 # Be ambitious
 
-Every idea here comes from Felix Rieseberg's article [How to be more ambitious: a tutorial for humans with models](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/) (13 Oct 2026). Felix works on Claude at Anthropic. This skill turns his article into steps an agent can follow.
+A request is the user's best guess at how to get the outcome they want. Go after the outcome itself, to a standard they didn't think to ask for. Models are brilliant at some things and poor at others, and you only find the brilliant parts by aiming past what seems reasonable.
 
-Most people use a model at the size of the task they typed. Model skills grow unevenly, "astounding in some directions, while inadequate in others" (Terence Tao), so the only way to find the astounding parts is to aim higher than feels reasonable.
+**Better, not bigger.** Raise the outcome, the standard or the perspectives. Never add a deliverable just to look ambitious.
 
-## The rules that matter most
+## Steps
 
-1. **Better, not bigger.** Each type raises something: the outcome (Altitude), the standard (Depth) or the set of perspectives (Range). None of them means more deliverables, features or side quests. If a suggestion makes the job larger without making it better, drop it.
-2. **Do what the expert does, not how they talk.** When you bring in a field, use its methods and instruments. Switching vocabulary without switching methods is role play: the transcript gets weirder and the result stays the same.
-3. **An outside judge decides if it worked.** Never grade your own work. Find something other than you or the user that shows the result is right: a test, a benchmark, a reproduction, held-out data, a measurement. Best of all is a tool you can run to get feedback at once.
-4. **Treat the hard target as reasonable.** If a goal looks impossible, assume it's solvable and keep going. Specific hard goals beat "do your best" (Locke and Latham's review of 35 years of goal-setting research, which Felix cites). Report honestly against the judge: a missed hard target with real numbers is a good result. A faked one is not.
-5. **Get the access, don't fake it.** All of this needs a computer you can install software on and access to the real data, through MCP connectors (plug-ins that link an agent to other apps) or other means. If either is missing, name exactly what's missing and what it would unlock. Never invent a source, tool or result to fill the gap.
+### 1. Find the goal beyond the goal
 
-## Input
+Take whatever follows `/be-ambitious`, or else the user's latest request. If there's neither, ask for it in one line and stop.
 
-The task is whatever follows `/be-ambitious`. If nothing follows, use the user's most recent request. If there's none, ask for the task in one line and stop.
+List the whole working folder, subfolders included (in a large repo, the parts the task touches). Open whatever could bear on the task: the raw data behind a summary, the history behind a brief, the callers behind a function. The file the user named is only where they stopped looking.
 
-Then decide what you were handed:
+Then work out what they want to happen next, once this is done. Infer it from what you read instead of asking.
 
-- **A task to do** (fix this, build this, analyse this): plan it at the ambitious level, then do it.
-- **A prompt to improve** (a rewrite request, or a task meant for another agent or tool): stop after the rewritten prompt.
+*Done when* you can state the goal beyond the goal in one line and name each source you opened.
 
-If you can't tell which, stop after the rewritten prompt.
+### 2. Pick the types that fit
 
-## Pick the types that fit
-
-Felix names four types of ambition. **Speed** (the same work in less time) is how most people already use AI and needs no creativity, so he skips it, and so does this skill. Use the other three only where they fit. Most tasks need one or two.
-
-| Type | Fits when | Skip when |
+| Type | Raises | Fits when |
 |---|---|---|
-| Altitude | The task serves an outcome. A good tell: people will hold meetings about it | Creative work with no outcome beyond itself |
-| Depth | The task should be done really well | Throwaway work |
-| Range | The result has to land with people, or the obvious field has run out of ideas | A narrow fix with one right answer |
+| [Altitude](#altitude-aim-at-the-outcome) | The outcome | The task serves some larger outcome. The tell: people will hold meetings about it. Weaker for creative work |
+| [Depth](#depth-work-like-the-fields-best) | The standard | The task itself should be done really well |
+| [Range](#range-bring-in-other-fields) | The perspectives | It has to win people over, or another field's method would change the result |
 
-### Altitude: aim at the outcome
+Most tasks need one or two. A task with one right answer and nothing above it needs none: do it, check it and stop. If it's a prompt, say it's already fine and hand it back.
 
-Ask what the user wants to happen next. What's the goal beyond the goal? Felix used to ask Claude to fix single crashes. Then he asked it to keep the apps crash-free.
+There's a fourth type, Speed, which means the same work in less time. It's where most of AI's economic value comes from, but it's well understood and takes little creativity, so this skill leaves it out.
 
-Build a ladder of three rungs, each more ambitious than the last. Felix's example is a quarterly business review (QBR) deck:
+*Done when* you've picked or skipped each type for a reason.
 
-1. **Understand, don't fill in.** Skip updating the numbers in the template. Take in all the data you can get and work out "what changed this quarter, why, and what we should do about it."
-2. **Get to the decisions.** "Work out which three decisions are most urgent in the face of everything you've learned, and start working on potential directions with for/against arguments."
-3. **Replace the ritual.** "The review exists so leadership catches problems early and moves money and people to the right places. Design a better way to do that than a quarterly deck, show from our own history that it would have caught things sooner, and run it beside the current one for a quarter."
+### 3. Set the target and the judge
 
-The top rung is where durable workflows live, ones that take the human out of the loop. They often need setup first. Before Claude could keep Felix's apps crash-free, it needed to fetch crash reports, map each app version to its git commit, and use Windows, macOS and Linux machines to reproduce and verify fixes. Name that setup as part of the plan.
+Work through the section below for each type you picked. Then set two things:
 
-Know the ceiling. "Go make money" is still too high for most businesses. If a rung has no outside judge, step down one rung.
+- **A target:** one hard, specific result, for the most ambitious version you can start now and be judged on before you finish. Anything slower, such as a quarter's trial, becomes a next step.
+- **An outside judge:** a test, a benchmark, a reproduction or held-out data. Never grade your own work, because models can't yet be trusted to (as of October 2026). The best judge is a tool you can run yourself, for feedback at once. If only a person can judge it, say exactly what they should check, and call the result unjudged until they have.
 
-### Depth: work like the field's best
+Both depend on access: a computer you can install software on, and the real data, through connectors or otherwise. If something's missing, say what it is and what it would unlock. Never invent a source, a tool or a result to fill the gap.
 
-Go one level below the task, to the underlying data, tools and problems. Keep pushing until even the best people in the field could learn something from the work.
+*Done when* you have one target and one judge that could fail you.
 
-- **Use the expert's instruments.** Not just their words. Where you'd reach for a markdown table, a top data scientist reaches for a database and a statistical model. The user doesn't need to know what the experts use. You usually do.
-- **Set an unreasonable goal, and treat it as reasonable.** The page loads in 10 seconds and the user asked for 5? Aim for 200 milliseconds.
-- **Challenge what everyone believes.** Get the raw data and test the belief adversarially: "We believe churn is an onboarding problem. Try to reproduce that from the raw data."
-- **Produce new knowledge.** Once you're deep in the data, look for blind spots: "Build a simulation of our customers that reproduces the last year from our logs. Then find the earliest signal of churn we don't know about yet, and show it predicts on data it has not seen."
-- **Bring in an outside judge** (rule 3).
+### 4. Do it, or hand back the prompt
 
-Run every Depth pass through Felix's prompt:
+**Given a task,** say in a line or two what you're aiming at, then start. The first version that works is only the baseline. Keep going until you hit the target, or can list what you tried and why each idea left won't work or needs something you lack.
 
-> I want a deeper version of this task, not a bigger one. Before rewriting it: (1) say what a top professional in this field would do here that I'm not asking for; (2) name the rawest material they would start from instead of what has already been digested for me; (3) name the specific methods and tools they would use; (4) say what, other than you or me, would show the result is right. Then rewrite my prompt to ask for exactly that.
+Ask first if the ambitious version replaces what was asked for, spends money, reaches other people or can't be undone.
 
-### Range: bring in other fields
+**Given a prompt to improve,** or one meant for someone else to run, don't do the work. Return one rewritten prompt in a copyable block, in the user's voice. Include the goal, what a top professional would add, the rawest sources, the methods and tools, the target, and a judge that whoever runs it can use. Don't state guesses about the user's situation as facts. Add one line on what you raised, then stop.
 
-Look at the work through more fields than used to be affordable. Every heist movie spends its first 30 minutes assembling the crew. Felix sees the most magic here, and it takes the most creativity.
+A plain request, such as "fix the login crash", is a task. It's a prompt if the user calls it one, or gives you text written for a model to run. If you still can't tell, treat it as a prompt.
 
-- **Replace the nouns with verbs.** A trick from *The Art of Innovation* by Tom Kelley and Jonathan Littman. A quarterly review isn't "a deck". It's "getting busy people to believe a story about cause and effect, and to decide under uncertainty, in 30 minutes". The verbs show which fields can help.
-- **Assemble the crew.** Raise the stakes: the deck has to be amazing or aliens blow up Earth, so who does humanity send? For quality: an analyst, a journalist and an editor. If it's presented: a motion designer and an audio designer. As a red team: a short seller and a forensic accountant.
-- **Borrow their tools.** A field brings its software, not only its ideas. Felix's colleague Alex Albert renders interior designs in Blender, a 3D tool.
-- **Do, don't play** (rule 2). Don't write like a short seller. Do what a short seller does to research a position. If you can run subagents, give each field its own subagent with that field's method and tools.
+*Done when* the judge has given a real result, the work is ready for a person to judge, or the prompt is on the page.
 
-## Output
+### 5. Report
 
-Size the output to the task: a one-line prompt gets a few lines of plan, because the rewritten prompt is the product. In this order:
+Lead with what the user didn't know, above all anything that contradicts the request. Then give the judge's real result, and what's unfinished. A hard target missed with honest numbers is a good result. A faked pass isn't.
 
-1. **The goal beyond the goal**, in one line.
-2. **The types that fit**, one line each on why, plus the ones you skipped.
-3. **The plan** for each type you picked. Altitude: the three-rung ladder. Depth: the four answers from Felix's prompt and the hard target. Range: the verbs, then the crew as field, the job they'd actually do, and the method or tool they'd use for it.
-4. **What it needs**: the data, tools and access, marked as already there or missing.
-5. **The rewritten prompt** in one fenced block the user can copy, written the way they'd type it, ending with the outside judge and what counts as a pass.
-6. **Next.** Pick the highest rung you can finish and check with the access you have now. For a prompt to improve, name that rung and stop. For a task to do, name it in one line and start. If even the first rung needs access you don't have, ask for it and stop. Ask first, too, when the rung replaces what the user asked for instead of raising it, spends money, or can't be undone. Ambition raises the standard, not the permissions.
+*Done when* the user could tell from the report alone whether you hit the target.
 
-## A short example
+## Altitude: aim at the outcome
 
-`/be-ambitious fix the crash in the login screen`
+Go up a level, from the task to what it's for. Felix Rieseberg, whose article this skill is based on, used to ask Claude to fix single crashes. Now he asks it to keep the apps crash-free.
 
-- **Goal beyond the goal:** people can always log in.
-- **Types:** Altitude and Depth. Range skipped, since a crash fix has one right answer.
-- **Altitude ladder:** (1) fix this crash with a test that fails before and passes after; (2) find every crash of this kind in the crash reports and fix the cause, not the symptom; (3) keep login crash-free: fetch crash reports, map versions to commits, reproduce on every platform, fix and verify without waiting to be asked.
-- **Depth:** start from the raw crash dumps and logs, not the bug report. Reproduce before you fix. Target zero login crashes in the next release, not fewer.
-- **Outside judge:** the failing test turns green, and the crash rate in the reporting tool drops to zero for that build.
+Start basic and climb, each step more ambitious than the last. For a quarterly business review deck:
 
-## Why this works
+1. **Understand it.** Don't just update the numbers in the template. Take in all the data you can get, then say what changed, why, and what to do about it.
+2. **Get to the decisions.** Good meetings end in decisions. Work out the three most urgent, and start on options with the case for and against each.
+3. **Replace the ritual.** The deck dates from when people had to sift the data by hand. It exists to spot trouble early and shift budget and staff to match. Design something that does that better, show on past data that it would have caught problems sooner, and run it beside the deck for a quarter.
 
-Felix ends on self-efficacy: people who believe in their own abilities accomplish more, and that belief can be hacked. George Dantzig solved two unsolved statistics problems in 1939 because he thought they were homework. Roger Bannister broke the four-minute mile in 1954, and someone else broke it 46 days later. *The Inner Game of Tennis* argues you play your best when you stop trying so hard. The same holds for the user and the model: say the hard thing is possible, and give permission to fail against an honest judge.
+Altitude also leads to lasting workflows, where nobody has to hand over each task. These usually need setup first. For crash-free apps, Claude needed the crash reports, a map from app version to git commit, and Windows, macOS and Linux machines to reproduce crashes and verify fixes. Do that setup, or ask for it, before the work that depends on it.
+
+There's a ceiling: "go make money" was still too much for most businesses in 2026. It seems to rise as models improve, so what failed on an older one may be worth another try.
+
+## Depth: work like the field's best
+
+Go down a level, to the data, tools and problems under the task. Use the tools, techniques, media and knowledge of the field's best people, and keep going until even they might learn something.
+
+Aim for deeper, not bigger. Start with four questions:
+
+1. What would a top professional do here that the user isn't asking for?
+2. What's the rawest material they'd start from, instead of what's already been digested?
+3. Which specific methods and tools would they use?
+4. What, other than you or the user, would show the result is right? That's your judge for step 3.
+
+Then use whichever of these fit:
+
+- **Use the expert's instruments.** It's easy to change vocabulary and keep the same methods. Where you'd reach for a markdown table, a data scientist uses a database and a statistical model. The user may not know what the experts use. You usually do.
+- **Set an unreasonable goal and treat it as reasonable.** The page loads in 10 seconds and the user wants 5? Aim for 200 milliseconds. If that looks impossible, see [below](#when-it-looks-impossible).
+- **Challenge what everyone knows.** Many business beliefs are rough approximations. If the team blames churn on onboarding, see whether the raw data shows it, and try to prove them wrong.
+- **Produce new knowledge.** Once you're deep in the data, look for blind spots. Build a simulation of the customers that reproduces last year from the logs. Find the earliest sign of churn nobody knows about, and show that it predicts on data it hasn't seen.
+
+## Range: bring in other fields
+
+Look at the work through more fields than anyone could once afford. Subagents make that cheap: give each field its own, with that field's method. It isn't easy, because it takes creativity, but it's where Felix sees the most magic. He never thought of using Claude for 3D on his homepage until he saw a colleague, Alex Albert, render interiors in Blender.
+
+- **Replace the nouns with verbs.** This trick is from *The Art of Innovation* by Tom Kelley and Jonathan Littman. Don't think "a deck". Think of what it has to do: convince busy people of what caused what, and get them to decide in half an hour without being sure. The verbs show which fields can help.
+- **Assemble the crew,** the way a heist movie does. The deck has to be amazing or aliens blow up Earth, so who gets sent? For quality, an analyst, a journalist and an editor. To present it, a motion designer and an audio designer. As a red team, a short seller and a forensic accountant.
+- **Do the job, don't play the part.** Role play makes the transcript weirder and the result no better. Don't write like a short seller. Do what a short seller does to research a position.
+
+This skill adds one of its own: search for the most impressive version of this work in any field, and borrow its tools.
+
+## When it looks impossible
+
+People are held back by what they believe is possible, and trust themselves only in narrow fields. Michelangelo didn't want to paint the Sistine Chapel, because he was a sculptor. Psychologists call belief in your own abilities self-efficacy, and people with more of it get more done. Model abilities jump every few weeks, so your sense of the limits is probably out of date. Four ways past it:
+
+- **Set a specific, hard goal.** Locke and Latham found, across 35 years of research, that it beats "do your best". Patrick Collison's "Fast" list shows what people did when the deadline was tight too.
+- **Assume it's solvable and keep going.** In 1939 George Dantzig solved two unsolved statistics problems because he took them for homework.
+- **Find someone who's done it.** Roger Bannister broke the four-minute mile in 1954, and the next runner did it 46 days later. When Sabastian Sawe ran the first official marathon under two hours, in London in 2026, so did the runner-up.
+- **Allow failure.** Try the approach that might not work, and say so if it doesn't. *The Inner Game of Tennis* argues that trying too hard spoils your game, and Linux was announced as just a hobby.
