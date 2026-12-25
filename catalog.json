@@ -307,6 +307,17 @@
       }
     },
     {
+      "name": "ghostwriter",
+      "source": "codex/ghostwriter",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "files": {
+        "SKILL.md": "4d7675caf6312899ef2f98c02d4a62eda3fcf70cbe64b75ed4bd95aa3fc7314b"
+      }
+    },
+    {
       "name": "goal-fun",
       "source": "codex/goal-fun",
       "agents": [
