@@ -49,7 +49,7 @@ old Python SDK's `openai` command is shadowing it on `PATH`.
 
 | Model | Use it for |
 |---|---|
-| `gpt-6.2-astra` | Hardest reasoning, reviews, second opinions that need to be right |
+| `gpt-6.3-astra` | Hardest reasoning, reviews, second opinions that need to be right |
 | `gpt-6.2-sol` (CLI default) | General work: analysis, extraction, writing |
 | `gpt-6.1-terra` | Cheap, high-volume, mechanical batch jobs |
 | `gpt-image-2.6-sunburst` (save default), `gpt-image-2.6-flare` | Images; `openai images models` checks which your key can see |
@@ -83,7 +83,7 @@ shows what this key can reach; check it before hard-coding a name in a script.
 openai responses create --model gpt-6.2-sol --input "Critique this API design: …" --answer-only
 
 # Pipe a diff or file in as the prompt (@- reads one field from stdin)
-git diff | openai responses create --model gpt-6.2-astra \
+git diff | openai responses create --model gpt-6.3-astra \
   --instructions "Review this diff for bugs. Be terse." --input @- --answer-only
 
 # Multi-line prompt plus settings in one YAML body

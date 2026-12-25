@@ -336,7 +336,7 @@
         "claude-code"
       ],
       "files": {
-        "SKILL.md": "8b6035ac7f367c11604ad038a513c23d1af98a87b68d3b143f5eec2444810c0f",
+        "SKILL.md": "76b1b7b16058767d515ec39f93334f2e116bbec145f73d3e6968fb57230546c6",
         "agents/openai.yaml": "2c6c2f55fd99b0b4e1c958865130609e431133b85217600c2f92e60b365b66cc",
         "references/commands.md": "3e107dbdd5b4893464bd8cfe569a73f4825244f398fd3921b90a3368b6f80f7c",
         "references/requests.md": "1c3a50011a11ab9a5866d85481d2b7ca26328150e11557fb96130a7025b66f8d"
@@ -350,7 +350,7 @@
         "claude-code"
       ],
       "files": {
-        "SKILL.md": "99ce092401258a5176be4f4b5115f56f9615d381273f6eb355ddb9aee175d5bd",
+        "SKILL.md": "d5773b8715cee054ce4a16517a5e92cc8dcb831e110f06109aff9fd004d27098",
         "agents/openai.yaml": "f3284693aa61d146628c8465d4e3a9c573decbd5ac675e522b02923a16c22366"
       }
     },
@@ -399,7 +399,7 @@
         "claude-code"
       ],
       "files": {
-        "SKILL.md": "7888eeadd5a4da95340bb1d50fdc58e72a847cb52b6c77a51f620c6384be64b5"
+        "SKILL.md": "1a955f5ac985dae7c5eb2adb48f05c49670f2e186ea7461d815b9f1f909fbba1"
       }
     },
     {
@@ -409,7 +409,7 @@
         "codex"
       ],
       "files": {
-        "SKILL.md": "dd0951e8505761513fc4212f7ff12f14535f9181b5f73ef514ad34d5fd728e83"
+        "SKILL.md": "e457903a31d225dcff1c09b7834b81e22d74b264ca5e7430f91299834ee9462b"
       }
     },
     {

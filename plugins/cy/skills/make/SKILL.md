@@ -29,7 +29,7 @@ Pick the class by the work, then take the named runner's model for that class; t
 
 | Class  | Use for | `claude` | `gemini-agy` | `gpt-codex` |
 | ------ | ------- | -------- | ------------ | ----------- |
-| Fable  | Hard or ambiguous work: architecture, integration across modules, stubborn repairs, plan and implementation reviews, user-facing work that needs taste | `fable` | `gemini-4-hydrogen` | `gpt-6.2-astra` |
+| Fable  | Hard or ambiguous work: architecture, integration across modules, stubborn repairs, plan and implementation reviews, user-facing work that needs taste | `fable` | `gemini-4-hydrogen` | `gpt-6.3-astra` |
 | Opus   | Most builders on a clear spec, research that needs judgment | `opus` | `gemini-4-neon` | `gpt-6.2-sol` |
 | Sonnet | Bulk mechanical edits on a decision-complete spec, migrations, wide read-only surveys | `sonnet` | none; use `gemini-4-neon` at `medium` effort | `gpt-6.1-terra` |
 
