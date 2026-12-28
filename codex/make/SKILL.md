@@ -23,17 +23,14 @@ Before the first delegation (Phase 2), the user must have named the runner: one 
 
 `gemini-agy` and `gpt-codex` are set to manual-only, so they won't load on their own; read their `SKILL.md` files directly. Both runners are separate CLIs: they see only the prompt you write, report through a file or JSON, and make edits you must review in the diff.
 
-### Models by class
+### Models
 
-Pick the class by the work, then take the named runner's model for that class; the runner's skill says how to set effort. Escalate without asking when output misses the bar.
+Use the latest Astra and Sol models. Always run Astra at `medium` or `high` effort. Escalate to Astra without asking when Sol misses the bar.
 
-| Class  | Use for | `codex` and `gpt-codex` | `gemini-agy` |
-| ------ | ------- | ----------------------- | ------------ |
-| Fable  | Hard or ambiguous work: architecture, integration across modules, stubborn repairs, plan and implementation reviews, user-facing work that needs taste | `gpt-6.3-astra` | `gemini-4-hydrogen` |
-| Opus   | Most builders on a clear spec, research that needs judgment | `gpt-6.2-sol` | `gemini-4-neon` |
-| Sonnet | Bulk mechanical edits on a decision-complete spec, migrations, wide read-only surveys | `gpt-6.1-terra` | none; use `gemini-4-neon` at `medium` effort |
-
-Anything user-facing that isn't mechanical (docs, UI, copy) needs Opus or Fable class. Don't use older GPT models (5.x, `gpt-6-luna`, `gpt-6-sol`, `gpt-6.1-sol`).
+| Tier | Use for | `codex` / `gpt-codex` | `gemini-agy` |
+| ---- | ------- | --------------------- | ------------ |
+| Astra | User-facing, hard, or ambiguous work: architecture, integration, stubborn fixes, reviews, docs, UI, copy | Latest Astra (`medium` or `high` effort) | `gemini-4-neon` |
+| Sol | Mechanical or well-specified work: clear-spec builds, research, bulk edits, migrations, read-only surveys | Latest Sol | `gemini-4-helium` |
 
 ## Roles
 
@@ -43,7 +40,7 @@ Anything user-facing that isn't mechanical (docs, UI, copy) needs Opus or Fable 
 | Research | Subagent on the named runner              | Read the codebase, gather context         |
 | Planner  | You                                       | Decompose into parallelizable workstreams |
 | Builder  | Subagent on the named runner              | Write the code                            |
-| Verifier | You, plus a Fable-class reviewer          | Tests, lint, typecheck, review            |
+| Verifier | You, plus an Astra-tier reviewer          | Tests, lint, typecheck, review            |
 
 ## Phase 1: Shape
 
@@ -107,7 +104,7 @@ Decompose the implementation into independent, parallelizable workstreams.
 | **Scope**     | What this workstream builds (1-2 sentences)                                  |
 | **Files**     | Exact files to create or modify                                              |
 | **Runner**    | `codex`, `gemini-agy` or `gpt-codex`, as the user named it                   |
-| **Model**     | The runner's model for the class this work needs                             |
+| **Model**     | The runner's model for the tier this work needs                              |
 | **Context**   | Paths, excerpts, and patterns from the research report this workstream needs |
 | **Standards** | Coding patterns and conventions to follow                                    |
 | **Success**   | How to verify this workstream is correct                                     |
@@ -156,7 +153,7 @@ After all builders complete, verify the full integration yourself:
 3. **Format** — `bun run fmt`
 4. **Test** — `bun test`
 5. **Review** — read every changed file (the full diff, not the agents' summaries), and unless the change is a few
-   lines, dispatch a Fable-class reviewer on the named runner, given the code, not your conclusions
+   lines, dispatch an Astra-tier reviewer on the named runner, given the code, not your conclusions
 
 Use the repo's own commands where they differ from these.
 
