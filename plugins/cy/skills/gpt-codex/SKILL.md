@@ -1,6 +1,6 @@
 ---
 name: gpt-codex
-description: Send a task to a GPT model as a non-interactive Codex run (codex exec), from Claude Code or from Codex itself. Only use when the user names this skill or explicitly asks to send work to Codex or GPT, or when make's plan assigns a workstream to the gpt-codex runner. Covers model choice (Astra, Sol, Terra), sandboxing, prompts, background runs, resuming and checking results.
+description: Send a task to a GPT model as a non-interactive Codex run (codex exec), from Claude Code or from Codex itself. Only use when the user names this skill or explicitly asks to send work to Codex or GPT, or when make's plan assigns a workstream to the gpt-codex runner. Covers model choice (Astra, Sol), sandboxing, prompts, background runs, resuming and checking results.
 metadata:
   disable-model-invocation: "true"
 ---
@@ -11,15 +11,14 @@ A Codex run is a separate GPT agent with no memory of this conversation. You wri
 
 ## Pick a model
 
-Default to `gpt-6.3-astra` at `medium` effort. The three models map to the Claude tiers, so move down to Sol or Terra the way you'd pick Opus or Sonnet over Fable.
+Use the latest Astra and Sol models. Default to Astra at `medium` effort. Always run Astra at `medium` or `high` effort. Escalate to Astra without asking when Sol misses the bar.
 
-| Model           | Class  | Use it for |
-| --------------- | ------ | ---------- |
-| `gpt-6.3-astra` | Fable  | The hardest work: architecture, integration across modules, stubborn repairs, reviews of plans and code |
-| `gpt-6.2-sol`   | Opus   | Most builders on a clear spec, research that needs judgment, anything user-facing that needs taste |
-| `gpt-6.1-terra` | Sonnet | Bulk mechanical work on a decision-complete spec: migrations, wide edits, read-only surveys |
+| Tier | Use for | Model |
+| ---- | ------- | ----- |
+| Astra | User-facing, hard, or ambiguous work: architecture, integration, stubborn fixes, reviews, docs, UI, copy | Latest Astra (`medium` or `high` effort) |
+| Sol | Mechanical or well-specified work: clear-spec builds, research, bulk edits, migrations, read-only surveys | Latest Sol |
 
-Set effort with `-c model_reasoning_effort=<level>`. Levels run `low`, `medium`, `high`, `xhigh`, `max`, and an invalid level fails the run with the list of valid ones. Use `medium` for Astra. Use `high` for Sol and Terra, or `medium` for simple IO-heavy runs. Save `xhigh` and `max` for work that missed the bar at the default. Always pass `-c service_tier=default` (not fast mode) unless the user explicitly asks for fast mode. Escalate when the output misses the bar rather than defending a cheaper choice. Don't send runs to older GPT models (5.x, `gpt-6-luna`, `gpt-6-sol`, `gpt-6.1-sol`, `gpt-6.2-astra`).
+Set effort with `-c model_reasoning_effort=<level>`. Levels run `low`, `medium`, `high`, `xhigh`, `max`, and an invalid level fails the run with the list of valid ones. Use `high` for Sol, or `medium` for simple IO-heavy runs. Always pass `-c service_tier=default` (not fast mode) unless the user explicitly asks for fast mode.
 
 If a model isn't available (the run fails with `model_not_found` or `model_not_in_accessible_catalog`, or warns that model metadata wasn't found), the installed CLI is too old for it. Update Codex with `bun add -g @openai/codex@latest`, check `codex --version`, and retry. Don't fall back to an older model.
 

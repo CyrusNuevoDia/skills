@@ -1,6 +1,6 @@
 ---
 name: gemini-agy
-description: Send a task to a Gemini agent through the Antigravity CLI (agy -p), from Claude Code or Codex. Only use when the user names this skill or explicitly asks to send work to Gemini or agy, or when make's plan assigns a workstream to the gemini-agy runner. Covers model choice (Hydrogen, Neon), permissions, prompts, background runs, resuming and checking results. For image, audio, video or Deep Research API calls, use the gemini-cli skill instead.
+description: Send a task to a Gemini agent through the Antigravity CLI (agy -p), from Claude Code or Codex. Only use when the user names this skill or explicitly asks to send work to Gemini or agy, or when make's plan assigns a workstream to the gemini-agy runner. Covers model choice (gemini-4-neon, gemini-4-helium), permissions, prompts, background runs, resuming and checking results. For image, audio, video or Deep Research API calls, use the gemini-cli skill instead.
 disable-model-invocation: true
 ---
 
@@ -10,14 +10,14 @@ An `agy -p` run is a separate Gemini agent with no memory of this conversation. 
 
 ## Pick a model
 
-The two models map to the Claude tiers, so pick the way you'd pick between Fable and Opus. There's no Sonnet-class Gemini here; for bulk mechanical work use a Sonnet-class runner (a Claude `sonnet` subagent or `gpt-6.1-terra` through gpt-codex).
+Use `gemini-4-neon` for user-facing, hard, or ambiguous work, and `gemini-4-helium` for mechanical or well-specified work. Always run `gemini-4-neon` at `medium` or `high` effort. Move up to `gemini-4-neon` without asking when `gemini-4-helium` misses the bar.
 
-| Model               | Class | Use it for |
-| ------------------- | ----- | ---------- |
-| `gemini-4-hydrogen` | Fable | The hardest work: architecture, integration across modules, stubborn repairs, reviews of plans and code |
-| `gemini-4-neon`     | Opus  | Most builders on a clear spec, research that needs judgment, anything user-facing that needs taste |
+| Model | Use it for |
+| ----- | ---------- |
+| `gemini-4-neon` | User-facing, hard, or ambiguous work: architecture, integration, stubborn fixes, reviews, docs, UI, copy (`medium` or `high` effort) |
+| `gemini-4-helium` | Mechanical or well-specified work: clear-spec builds, research, bulk edits, migrations, read-only surveys |
 
-Pass the model with `--model` and the effort with `--effort low|medium|high|xhigh`. Use `high` by default, `medium` for simple runs and `xhigh` for hard ones before you move up a model. Model IDs with the effort baked in (`gemini-4-neon-high`) also work; `agy models` lists them all. Escalate when the output misses the bar rather than defending a cheaper choice.
+Pass the model with `--model` and the effort with `--effort low|medium|high|xhigh`. Use `high` by default. Model IDs with the effort baked in (`gemini-4-neon-high`) also work; `agy models` lists them all.
 
 If a model isn't available (the run rejects the model name, or `agy models` doesn't list it), the installed CLI is too old for it. Update it with `agy update`, check `agy --version`, and retry. Don't fall back to another model.
 

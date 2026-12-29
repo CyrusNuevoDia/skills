@@ -269,7 +269,7 @@
         "claude-code"
       ],
       "files": {
-        "SKILL.md": "57970f885a036b5bde40acfba2ce21e030e43892182d897b44eceb5c3051730b",
+        "SKILL.md": "e51654fbfc8b6ee57f50789c3ae9e2823eb7e5bb18ad83354a63a42ad9c2e02b",
         "agents/openai.yaml": "e52ad9cf6aeafd480821e1232dddf38831abafe3848e9c965ef4426f289c32c4"
       }
     },
@@ -350,7 +350,7 @@
         "claude-code"
       ],
       "files": {
-        "SKILL.md": "d5773b8715cee054ce4a16517a5e92cc8dcb831e110f06109aff9fd004d27098",
+        "SKILL.md": "d4aff00c25f8ea949b3dd91ee50a8ccbe17497a3edc291a7e65875bea2160cf0",
         "agents/openai.yaml": "f3284693aa61d146628c8465d4e3a9c573decbd5ac675e522b02923a16c22366"
       }
     },
