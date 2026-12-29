@@ -23,17 +23,21 @@ Before the first delegation (Phase 2), the user must have named the runner: one 
 
 `gemini-agy` and `gpt-codex` are set to manual-only, so the Skill tool won't load them; read their `SKILL.md` files directly. Both runners are separate CLIs: they see only the prompt you write, report through a file or JSON, and make edits you must review in the diff.
 
-### Models by class
+### Model selection
 
-Pick the class by the work, then take the named runner's model for that class; the runner's skill says how to set effort. Escalate without asking when output misses the bar.
+Honor any model or effort the user explicitly names for the selected runner. Otherwise, choose by the work and escalate within that runner when output misses the bar. Never switch runners without asking.
 
-| Class  | Use for | `claude` | `gemini-agy` | `gpt-codex` |
-| ------ | ------- | -------- | ------------ | ----------- |
-| Fable  | Hard or ambiguous work: architecture, integration across modules, stubborn repairs, plan and implementation reviews, user-facing work that needs taste | `fable` | `gemini-4-hydrogen` | `gpt-6.3-astra` |
-| Opus   | Most builders on a clear spec, research that needs judgment | `opus` | `gemini-4-neon` | `gpt-6.2-sol` |
-| Sonnet | Bulk mechanical edits on a decision-complete spec, migrations, wide read-only surveys | `sonnet` | none; use `gemini-4-neon` at `medium` effort | `gpt-6.1-terra` |
+For `gemini-agy` and `gpt-codex`, read the companion runner's `SKILL.md` before choosing the model and effort. Use its current hard/user-facing tier for architecture, ambiguous work, reviews, docs, UI and copy, and its mechanical tier for clear-spec builds, bulk edits, migrations and read-only surveys. The runner skill is the single source of truth for external model IDs and effort defaults.
 
-Anything user-facing that isn't mechanical (docs, UI, copy) needs Opus or Fable class. Claude `haiku` is only for trivial, fully specified lookups, never code that ships.
+For the native `claude` runner:
+
+| Class  | Use for | Model |
+| ------ | ------- | ----- |
+| Fable  | Hard or ambiguous work: architecture, integration across modules, stubborn repairs, plan and implementation reviews, user-facing work that needs taste | `fable` |
+| Opus   | Most builders on a clear spec, research that needs judgment | `opus` |
+| Sonnet | Bulk mechanical edits on a decision-complete spec, migrations, wide read-only surveys | `sonnet` |
+
+Anything user-facing that isn't mechanical (docs, UI, copy) needs Opus or Fable class on Claude. Claude `haiku` is only for trivial, fully specified lookups, never code that ships.
 
 ## Roles
 
@@ -43,7 +47,7 @@ Anything user-facing that isn't mechanical (docs, UI, copy) needs Opus or Fable 
 | Research | Subagent on the named runner              | Read the codebase, gather context         |
 | Planner  | You (optionally a Claude `Plan` agent)    | Decompose into parallelizable workstreams |
 | Builder  | Subagent on the named runner              | Write the code                            |
-| Verifier | You, plus a Fable-class reviewer          | Tests, lint, typecheck, review            |
+| Verifier | You, plus a reviewer at the named runner’s hard-work tier          | Tests, lint, typecheck, review            |
 
 ## Phase 1: Shape
 
@@ -107,7 +111,7 @@ Decompose the implementation into independent, parallelizable workstreams.
 | **Scope**     | What this workstream builds (1-2 sentences)                                  |
 | **Files**     | Exact files to create or modify                                              |
 | **Runner**    | `claude`, `gemini-agy` or `gpt-codex`, as the user named it                  |
-| **Model**     | The runner's model for the class this work needs                             |
+| **Model**     | The model and effort from the named runner's model guidance                             |
 | **Context**   | Paths, excerpts, and patterns from the research report this workstream needs |
 | **Standards** | Coding patterns and conventions to follow                                    |
 | **Success**   | How to verify this workstream is correct                                     |
@@ -156,7 +160,7 @@ After all builders complete, verify the full integration yourself:
 3. **Format** — `bun run fmt`
 4. **Test** — `bun test`
 5. **Review** — read every changed file (the full diff, not the agents' summaries), and unless the change is a few
-   lines, dispatch a Fable-class reviewer on the named runner, given the code, not your conclusions
+   lines, dispatch a reviewer at the named runner’s hard-work tier, given the code, not your conclusions
 
 Use the repo's own commands where they differ from these.
 
