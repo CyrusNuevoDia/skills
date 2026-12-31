@@ -355,6 +355,17 @@
       }
     },
     {
+      "name": "grok-cli",
+      "source": "codex/grok-cli",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "files": {
+        "SKILL.md": "c09be0c7a441701c77089a8b3aea5da80e0a1556136adabc4e19f53bba6c7e48"
+      }
+    },
+    {
       "name": "heartbeat-loop",
       "source": "codex/heartbeat-loop",
       "agents": [
