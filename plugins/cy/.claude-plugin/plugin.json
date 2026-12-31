@@ -1,6 +1,6 @@
 {
   "name": "cy",
-  "version": "1.0.0-d5b5a860adf3",
+  "version": "1.0.0-e2a432a66108",
   "description": "Cyrus's personal Claude Code skills, the same set install.mjs puts in ~/.claude/skills.",
   "author": {
     "name": "Cyrus",

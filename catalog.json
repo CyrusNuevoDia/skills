@@ -36,6 +36,20 @@
       }
     },
     {
+      "name": "ai-system",
+      "source": "codex/ai-system",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "files": {
+        "SKILL.md": "515ee858fa1572c0a0627a123a81cb6933f12205817dc7cd5050f34fe0faeafe",
+        "references/compound.md": "07120a5adea1fe26734f29e87cfe055163ede6cccfca8b060b12b768bf1fe25f",
+        "references/principles.md": "ca0a96721762d90faa12631bacc823d3882f1b51b39735ddf151187894b4c5b6",
+        "references/zebra.md": "f8be37134206e71afed471dcc021ce99e537656bc6b5e63cac13d8060a55d826"
+      }
+    },
+    {
       "name": "be-ambitious",
       "source": "codex/be-ambitious",
       "agents": [
